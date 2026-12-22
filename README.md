@@ -2,6 +2,10 @@
 
 Mi herdr y las herramientas que uso dentro de él, con la misma paleta: verde neón `#39ff14` sobre púrpura casi negro.
 
+![rather](preview.png)
+
+Cómo está hecho el layout de herdr, pieza a pieza: [`RECIPE.md`](RECIPE.md).
+
 ## Qué hay
 
 | Ruta | Qué es | Va en |
