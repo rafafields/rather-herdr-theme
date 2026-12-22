@@ -39,6 +39,8 @@ En `~/.claude/settings.json`:
 
 ## Origen y licencias
 
+Lo propio de este repo va con licencia MIT (`LICENSE`). Las excepciones son estas:
+
 - `mods/rather-bar`, `mods/rather-pane` y `mods/rather-side` parten de los mods `terminals-bar`, `terminals-pane` y `sheet-side` que trae [herdr](https://herdr.dev) (Apache 2.0, en `LICENSES/herdr-Apache-2.0.txt`). Están modificados: colores del tema, esquinas rectas, la cabecera sin carpeta, y en la columna de spaces las ramas, el ahead/behind y el semáforo de cambios.
 - `rather-git.yazi` parte de [git.yazi](https://github.com/yazi-rs/plugins/tree/main/git.yazi) (MIT, licencia en su carpeta).
 - `mods/rather-status/fonts/DelaGothicOne-Regular.ttf`: SIL Open Font License, en `fonts/OFL.txt`.
