@@ -1,0 +1,236 @@
+{
+  "id": "root",
+  "cloned_from": {
+    "name": "terminals",
+    "version": "0.1.18"
+  },
+  "options": {
+    "status_bar": {
+      "kind": "switch",
+      "label": "Status bar",
+      "description": "The Claude Code bar at the bottom of the window.",
+      "default": true,
+      "set": {
+        "off": {
+          "status": {
+            "hidden": true
+          }
+        }
+      }
+    },
+    "indicators": {
+      "kind": "choice",
+      "label": "Indicators",
+      "description": "How much the status bar shows. Minimal: model and context. Normal: adds the agent state, the 5-hour and weekly limits and the prompt cache. Full: adds effort.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "full",
+          "label": "Full"
+        }
+      ]
+    },
+    "usage_warnings": {
+      "kind": "choice",
+      "label": "Usage warnings",
+      "description": "When the context, 5-hour and weekly figures turn orange and then red.",
+      "default": "40_65",
+      "choices": [
+        {
+          "value": "40_65",
+          "label": "40 % / 65 %"
+        },
+        {
+          "value": "50_80",
+          "label": "50 % / 80 %"
+        },
+        {
+          "value": "60_90",
+          "label": "60 % / 90 %"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    "life": {
+      "kind": "switch",
+      "label": "Game of Life",
+      "description": "A strip of Game of Life in Braille, left of the signature: it runs while Claude works and freezes red while it waits for you. It gives up its room when the indicators need it.",
+      "default": true
+    },
+    "inactive_panes": {
+      "kind": "choice",
+      "label": "Inactive panes",
+      "description": "Fade the panes you are not in.",
+      "default": "normal",
+      "choices": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "dim",
+          "label": "Dimmed"
+        },
+        {
+          "value": "faded",
+          "label": "Faded"
+        }
+      ],
+      "set": {
+        "dim": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.3
+              }
+            }
+          }
+        },
+        "faded": {
+          "main": {
+            "content": {
+              "pane": {
+                "veil": 0.55
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "type": "column",
+  "titlebar": "none",
+  "traffic_lights": [
+    16,
+    18
+  ],
+  "window_blur": true,
+  "theme": "rather",
+  "colors": {
+    "background": "#0d0a14b3",
+    "canvas": "#00000000",
+    "chrome": "#0b081299",
+    "surface": "#120e1ca6"
+  },
+  "background": "#08060e80",
+  "terminal_opacity": 0.85,
+  "font": "JetBrainsMono NFM",
+  "font_size": 15,
+  "ui_font": "JetBrainsMono NFM",
+  "padding": [
+    6,
+    6
+  ],
+  "gap": 8,
+  "children": [
+    {
+      "id": "body",
+      "type": "row",
+      "gap": 8,
+      "divider": {
+        "width": 1,
+        "color": "#00000000",
+        "hover": "accent",
+        "active": "accent"
+      },
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "column",
+          "size": {
+            "px": 240
+          },
+          "min": 44,
+          "max": 480,
+          "background": "#120e1ca6",
+          "border": {
+            "width": 1,
+            "color": "border"
+          },
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "rather-side",
+                "props": {
+                  "part": "spaces"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "type": "column",
+          "gap": 8,
+          "resizable": false,
+          "children": [
+            {
+              "id": "tabs",
+              "type": "block",
+              "size": {
+                "px": 38
+              },
+              "window_drag": true,
+              "content": {
+                "mod": "rather-bar"
+              }
+            },
+            {
+              "id": "main",
+              "type": "block",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "header": {
+                    "content": {
+                      "mod": "rather-pane"
+                    },
+                    "height": 38
+                  },
+                  "background": "#120e1ca6",
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "focus": {
+                    "width": 1,
+                    "color": "accent"
+                  },
+                  "radius": 0,
+                  "gap": 8,
+                  "lone": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "type": "block",
+      "size": {
+        "px": 24
+      },
+      "content": {
+        "mod": "rather-status",
+        "props": {
+          "signature": "RATHER THEME"
+        }
+      }
+    }
+  ]
+}

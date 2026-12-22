@@ -1,0 +1,3 @@
+# Los escribe herdr en cada mod: tipos para el editor
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json

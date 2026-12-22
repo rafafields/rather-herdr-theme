@@ -17,7 +17,7 @@ Basado en [git.yazi](https://github.com/yazi-rs/plugins/tree/main/git.yazi) (MIT
 ## Instalación
 
 ```sh
-ya pkg add <owner>/rather-theme:rather-git
+ya pkg add rafafields/rather-herdr-theme:rather-git
 ```
 
 En `init.lua`:
