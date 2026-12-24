@@ -5,32 +5,32 @@
 <key>settings</key><array>
 <dict><key>settings</key><dict>
 <key>background</key><string>#0d0a14</string>
-<key>foreground</key><string>#d4f5dc</string>
-<key>caret</key><string>#39ff14</string>
+<key>foreground</key><string>#eaeaea</string>
+<key>caret</key><string>#47ea92</string>
 <key>lineHighlight</key><string>#120e1c</string>
-<key>selection</key><string>#1d5a31</string>
+<key>selection</key><string>#21563f</string>
 </dict></dict>
-<dict><key>name</key><string>Comment</string><key>scope</key><string>comment, punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#5d8a6a</string><key>fontStyle</key><string>italic</string></dict></dict>
-<dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#d7ff3a</string></dict></dict>
-<dict><key>name</key><string>Escape</string><key>scope</key><string>constant.character.escape</string><key>settings</key><dict><key>foreground</key><string>#2affc0</string></dict></dict>
-<dict><key>name</key><string>Number</string><key>scope</key><string>constant.numeric, constant.language</string><key>settings</key><dict><key>foreground</key><string>#ff8aa0</string></dict></dict>
+<dict><key>name</key><string>Comment</string><key>scope</key><string>comment, punctuation.definition.comment</string><key>settings</key><dict><key>foreground</key><string>#7e9c86</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>String</string><key>scope</key><string>string</string><key>settings</key><dict><key>foreground</key><string>#ffc266</string></dict></dict>
+<dict><key>name</key><string>Escape</string><key>scope</key><string>constant.character.escape</string><key>settings</key><dict><key>foreground</key><string>#8af5bb</string></dict></dict>
+<dict><key>name</key><string>Number</string><key>scope</key><string>constant.numeric, constant.language</string><key>settings</key><dict><key>foreground</key><string>#ff7a7a</string></dict></dict>
 <dict><key>name</key><string>Keyword</string><key>scope</key><string>keyword, storage, keyword.operator.word</string><key>settings</key><dict><key>foreground</key><string>#c38bff</string></dict></dict>
 <dict><key>name</key><string>Operator</string><key>scope</key><string>keyword.operator, punctuation</string><key>settings</key><dict><key>foreground</key><string>#a3bfab</string></dict></dict>
-<dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class, storage.type</string><key>settings</key><dict><key>foreground</key><string>#17d9b0</string></dict></dict>
-<dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function, meta.function-call</string><key>settings</key><dict><key>foreground</key><string>#39ff14</string></dict></dict>
+<dict><key>name</key><string>Type</string><key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class, storage.type</string><key>settings</key><dict><key>foreground</key><string>#2fc4c9</string></dict></dict>
+<dict><key>name</key><string>Function</string><key>scope</key><string>entity.name.function, support.function, meta.function-call</string><key>settings</key><dict><key>foreground</key><string>#47ea92</string></dict></dict>
 <dict><key>name</key><string>Variable</string><key>scope</key><string>variable, variable.parameter</string><key>settings</key><dict><key>foreground</key><string>#9dffe0</string></dict></dict>
-<dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#39ff14</string></dict></dict>
+<dict><key>name</key><string>Tag</string><key>scope</key><string>entity.name.tag</string><key>settings</key><dict><key>foreground</key><string>#47ea92</string></dict></dict>
 <dict><key>name</key><string>Attribute</string><key>scope</key><string>entity.other.attribute-name</string><key>settings</key><dict><key>foreground</key><string>#c38bff</string></dict></dict>
 <dict><key>name</key><string>Preproc</string><key>scope</key><string>meta.preprocessor, keyword.control.import</string><key>settings</key><dict><key>foreground</key><string>#d9b3ff</string></dict></dict>
-<dict><key>name</key><string>Heading</string><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#39ff14</string><key>fontStyle</key><string>bold</string></dict></dict>
-<dict><key>name</key><string>Bold</string><key>scope</key><string>markup.bold</string><key>settings</key><dict><key>foreground</key><string>#e8ff7a</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Heading</string><key>scope</key><string>markup.heading, entity.name.section</string><key>settings</key><dict><key>foreground</key><string>#47ea92</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Bold</string><key>scope</key><string>markup.bold</string><key>settings</key><dict><key>foreground</key><string>#ffd699</string><key>fontStyle</key><string>bold</string></dict></dict>
 <dict><key>name</key><string>Italic</string><key>scope</key><string>markup.italic</string><key>settings</key><dict><key>foreground</key><string>#d9b3ff</string><key>fontStyle</key><string>italic</string></dict></dict>
-<dict><key>name</key><string>Link</string><key>scope</key><string>markup.underline.link, string.other.link</string><key>settings</key><dict><key>foreground</key><string>#17d9b0</string><key>fontStyle</key><string>underline</string></dict></dict>
-<dict><key>name</key><string>Code</string><key>scope</key><string>markup.raw, markup.inline.raw</string><key>settings</key><dict><key>foreground</key><string>#2affc0</string></dict></dict>
-<dict><key>name</key><string>Quote</string><key>scope</key><string>markup.quote</string><key>settings</key><dict><key>foreground</key><string>#8fc29c</string><key>fontStyle</key><string>italic</string></dict></dict>
+<dict><key>name</key><string>Link</string><key>scope</key><string>markup.underline.link, string.other.link</string><key>settings</key><dict><key>foreground</key><string>#2fc4c9</string><key>fontStyle</key><string>underline</string></dict></dict>
+<dict><key>name</key><string>Code</string><key>scope</key><string>markup.raw, markup.inline.raw</string><key>settings</key><dict><key>foreground</key><string>#8af5bb</string></dict></dict>
+<dict><key>name</key><string>Quote</string><key>scope</key><string>markup.quote</string><key>settings</key><dict><key>foreground</key><string>#a3bfab</string><key>fontStyle</key><string>italic</string></dict></dict>
 <dict><key>name</key><string>List</string><key>scope</key><string>markup.list, punctuation.definition.list</string><key>settings</key><dict><key>foreground</key><string>#c38bff</string></dict></dict>
-<dict><key>name</key><string>Inserted</string><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#39ff14</string></dict></dict>
-<dict><key>name</key><string>Deleted</string><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>#ff5c7a</string></dict></dict>
-<dict><key>name</key><string>Changed</string><key>scope</key><string>markup.changed</string><key>settings</key><dict><key>foreground</key><string>#d7ff3a</string></dict></dict>
-<dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid</string><key>settings</key><dict><key>foreground</key><string>#ff5c7a</string><key>fontStyle</key><string>bold</string></dict></dict>
+<dict><key>name</key><string>Inserted</string><key>scope</key><string>markup.inserted</string><key>settings</key><dict><key>foreground</key><string>#47ea92</string></dict></dict>
+<dict><key>name</key><string>Deleted</string><key>scope</key><string>markup.deleted</string><key>settings</key><dict><key>foreground</key><string>#ff3b3b</string></dict></dict>
+<dict><key>name</key><string>Changed</string><key>scope</key><string>markup.changed</string><key>settings</key><dict><key>foreground</key><string>#ff9f1c</string></dict></dict>
+<dict><key>name</key><string>Invalid</string><key>scope</key><string>invalid</string><key>settings</key><dict><key>foreground</key><string>#ff3b3b</string><key>fontStyle</key><string>bold</string></dict></dict>
 </array></dict></plist>

@@ -1,48 +1,48 @@
-# rather — flavor de yazi para el rather theme de herdr (paleta de themes/neon.json)
+# rather — flavor de yazi para el rather theme de herdr (paleta de themes/rather.json)
 #:schema https://yazi-rs.github.io/schemas/theme.json
 
 [app]
 overall = { bg = "#0d0a14" }
 
 [mgr]
-cwd = { fg = "#39ff14", bold = true }
+cwd = { fg = "#47ea92", bold = true }
 
-find_keyword  = { fg = "#d7ff3a", bold = true, underline = true }
+find_keyword  = { fg = "#ffc266", bold = true, underline = true }
 find_position = { fg = "#c38bff", bg = "reset", bold = true }
 
-symlink_target = { fg = "#17d9b0", italic = true }
+symlink_target = { fg = "#2fc4c9", italic = true }
 
-marker_copied   = { fg = "#39ff14", bg = "#39ff14" }
-marker_cut      = { fg = "#ff5c7a", bg = "#ff5c7a" }
-marker_marked   = { fg = "#17d9b0", bg = "#17d9b0" }
-marker_selected = { fg = "#d7ff3a", bg = "#d7ff3a" }
+marker_copied   = { fg = "#47ea92", bg = "#47ea92" }
+marker_cut      = { fg = "#ff3b3b", bg = "#ff3b3b" }
+marker_marked   = { fg = "#2fc4c9", bg = "#2fc4c9" }
+marker_selected = { fg = "#ffc266", bg = "#ffc266" }
 marker_symbol   = "▎"
 
-count_copied   = { fg = "#03120a", bg = "#39ff14" }
-count_cut      = { fg = "#03120a", bg = "#ff5c7a" }
-count_selected = { fg = "#03120a", bg = "#d7ff3a" }
+count_copied   = { fg = "#03120a", bg = "#47ea92" }
+count_cut      = { fg = "#03120a", bg = "#ff3b3b" }
+count_selected = { fg = "#03120a", bg = "#ffc266" }
 
 border_symbol = "│"
 border_style  = { fg = "#2a2140" }
 
 [tabs]
-active   = { fg = "#03120a", bg = "#39ff14", bold = true }
-inactive = { fg = "#8fc29c", bg = "#1c1629" }
+active   = { fg = "#03120a", bg = "#47ea92", bold = true }
+inactive = { fg = "#a3bfab", bg = "#1c1629" }
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
 
 [mode]
-normal_main = { fg = "#03120a", bg = "#39ff14", bold = true }
-normal_alt  = { fg = "#39ff14", bg = "#1c1629" }
+normal_main = { fg = "#03120a", bg = "#47ea92", bold = true }
+normal_alt  = { fg = "#47ea92", bg = "#1c1629" }
 select_main = { fg = "#03120a", bg = "#c38bff", bold = true }
 select_alt  = { fg = "#c38bff", bg = "#1c1629" }
-unset_main  = { fg = "#03120a", bg = "#ff5c7a", bold = true }
-unset_alt   = { fg = "#ff5c7a", bg = "#1c1629" }
+unset_main  = { fg = "#03120a", bg = "#ff3b3b", bold = true }
+unset_alt   = { fg = "#ff3b3b", bg = "#1c1629" }
 
 [indicator]
-parent  = { fg = "#d4f5dc", bg = "#1c1629" }
-current = { fg = "#03120a", bg = "#39ff14", bold = true }
-preview = { fg = "#d4f5dc", bg = "#1c1629" }
+parent  = { fg = "#eaeaea", bg = "#1c1629" }
+current = { fg = "#03120a", bg = "#47ea92", bold = true }
+preview = { fg = "#eaeaea", bg = "#1c1629" }
 padding = { open = "", close = "" }
 
 [status]
@@ -51,101 +51,101 @@ sep_left  = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 
 perm_sep   = { fg = "#3a3052" }
-perm_type  = { fg = "#39ff14" }
-perm_read  = { fg = "#d7ff3a" }
-perm_write = { fg = "#ff5c7a" }
-perm_exec  = { fg = "#17d9b0" }
+perm_type  = { fg = "#47ea92" }
+perm_read  = { fg = "#ffc266" }
+perm_write = { fg = "#ff3b3b" }
+perm_exec  = { fg = "#2fc4c9" }
 
-progress_label  = { fg = "#d4f5dc", bold = true }
-progress_normal = { fg = "#39ff14", bg = "#1c1629" }
-progress_error  = { fg = "#ff5c7a", bg = "#1c1629" }
+progress_label  = { fg = "#eaeaea", bold = true }
+progress_normal = { fg = "#47ea92", bg = "#1c1629" }
+progress_error  = { fg = "#ff3b3b", bg = "#1c1629" }
 
 [which]
 border          = { fg = "#2a2140" }
 cols            = 3
 mask            = { bg = "#161122" }
-cand            = { fg = "#39ff14" }
-rest            = { fg = "#5d8a6a" }
+cand            = { fg = "#47ea92" }
+rest            = { fg = "#7e9c86" }
 desc            = { fg = "#c38bff" }
 separator       = "  "
 separator_style = { fg = "#3a3052" }
 
 [confirm]
-border     = { fg = "#39ff14" }
-title      = { fg = "#39ff14", bold = true }
-body       = { fg = "#d4f5dc" }
+border     = { fg = "#47ea92" }
+title      = { fg = "#47ea92", bold = true }
+body       = { fg = "#eaeaea" }
 list       = { fg = "#a3bfab" }
-btn_yes    = { fg = "#03120a", bg = "#39ff14", bold = true }
-btn_no     = { fg = "#8fc29c" }
+btn_yes    = { fg = "#03120a", bg = "#47ea92", bold = true }
+btn_no     = { fg = "#a3bfab" }
 btn_labels = [ "  [Y]es  ", "  (N)o  " ]
 
 [spot]
-border   = { fg = "#39ff14" }
-title    = { fg = "#39ff14" }
-tbl_col  = { fg = "#17d9b0" }
-tbl_cell = { fg = "#03120a", bg = "#39ff14" }
+border   = { fg = "#47ea92" }
+title    = { fg = "#47ea92" }
+tbl_col  = { fg = "#2fc4c9" }
+tbl_cell = { fg = "#03120a", bg = "#47ea92" }
 
 [notify]
-title_info  = { fg = "#39ff14" }
-title_warn  = { fg = "#d7ff3a" }
-title_error = { fg = "#ff5c7a" }
+title_info  = { fg = "#47ea92" }
+title_warn  = { fg = "#ff9f1c" }
+title_error = { fg = "#ff3b3b" }
 
 [pick]
-border   = { fg = "#39ff14" }
-active   = { fg = "#39ff14", bold = true }
+border   = { fg = "#47ea92" }
+active   = { fg = "#47ea92", bold = true }
 inactive = { fg = "#a3bfab" }
 
 [input]
-border   = { fg = "#39ff14" }
-title    = { fg = "#39ff14" }
-value    = { fg = "#d4f5dc" }
-selected = { fg = "#d4f5dc", bg = "#1d5a31" }
+border   = { fg = "#47ea92" }
+title    = { fg = "#47ea92" }
+value    = { fg = "#eaeaea" }
+selected = { fg = "#eaeaea", bg = "#21563f" }
 
 [cmp]
 border   = { fg = "#2a2140" }
-active   = { fg = "#03120a", bg = "#39ff14" }
+active   = { fg = "#03120a", bg = "#47ea92" }
 inactive = { fg = "#a3bfab" }
 
 [tasks]
 border  = { fg = "#2a2140" }
-title   = { fg = "#39ff14" }
-hovered = { fg = "#39ff14", bold = true }
+title   = { fg = "#47ea92" }
+hovered = { fg = "#47ea92", bold = true }
 
 [help]
 border  = { fg = "#2a2140" }
-chord   = { fg = "#39ff14" }
+chord   = { fg = "#47ea92" }
 action  = { fg = "#a3bfab" }
-hovered = { fg = "#03120a", bg = "#39ff14", bold = true }
+hovered = { fg = "#03120a", bg = "#47ea92", bold = true }
 
 [filetype]
 rules = [
-	{ mime = "**/image/*", fg = "#d7ff3a" },
+	{ mime = "**/image/*", fg = "#ffc266" },
 	{ mime = "**/{audio,video}/*", fg = "#c38bff" },
-	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ff8aa0" },
-	{ mime = "**/application/{pdf,doc,rtf}", fg = "#17d9b0" },
-	{ mime = "vfs/{absent,stale}", fg = "#5d8a6a" },
-	{ url = "*", is = "orphan", bg = "#ff5c7a" },
-	{ url = "*", is = "exec", fg = "#2affc0" },
-	{ url = "*", is = "dummy", bg = "#ff5c7a" },
-	{ url = "*/", is = "dummy", bg = "#ff5c7a" },
-	{ url = "*.md", fg = "#d4f5dc" },
-	{ url = "*/", fg = "#d4f5dc", bold = true },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ff7a7a" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#2fc4c9" },
+	{ mime = "vfs/{absent,stale}", fg = "#7e9c86" },
+	{ url = "*", is = "orphan", bg = "#ff3b3b" },
+	{ url = "*", is = "exec", fg = "#8af5bb" },
+	{ url = "*", is = "dummy", bg = "#ff3b3b" },
+	{ url = "*/", is = "dummy", bg = "#ff3b3b" },
+	{ url = "*.md", fg = "#eaeaea" },
+	{ url = "*/", fg = "#eaeaea", bold = true },
 	{ url = "*", fg = "#a3bfab" },
 ]
 
 [icon]
 prepend_conds = [
 	{ if = "dir & hovered", text = "", fg = "#03120a" },
-	{ if = "dir", text = "", fg = "#17d9b0" },
-	{ if = "exec", text = "", fg = "#2affc0" },
+	{ if = "dir", text = "", fg = "#2fc4c9" },
+	{ if = "exec", text = "", fg = "#8af5bb" },
 	{ if = "!dir", text = "", fg = "#a3bfab" },
 ]
 
 # Semáforo de git en los nombres (plugin rather-git), el de la columna de spaces de herdr.
 # Fuera de un repo, los nombres usan [filetype].
 [git]
-clean   = { fg = "#d4f5dc" }
-new     = { fg = "#39ff14" }
+clean   = { fg = "#eaeaea" }
+new     = { fg = "#47ea92" }
 changed = { fg = "#ff9f1c" }
 deleted = { fg = "#ff3b3b" }
-ignored = { fg = "#5d8a6a" }
+ignored = { fg = "#7e9c86" }

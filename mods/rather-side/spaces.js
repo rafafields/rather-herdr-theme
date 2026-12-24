@@ -54,7 +54,7 @@ const AT_ONCE = 6;
 
 // Uncommitted changes, by kind: new (untracked or added) in green, modified
 // (renamed, copied, type change, conflict) in orange, deleted in red.
-const CHANGE_NEW = "#39ff14";
+const CHANGE_NEW = "#47ea92";
 const CHANGE_MOD = "#ff9f1c";
 const CHANGE_DEL = "#ff3b3b";
 

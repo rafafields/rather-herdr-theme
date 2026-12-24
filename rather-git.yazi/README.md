@@ -46,9 +46,9 @@ Los pone el flavor `rather`. Con otro flavor o tema, en `theme.toml` / `flavor.t
 
 ```toml
 [git]
-clean   = { fg = "#d4f5dc" }
-new     = { fg = "#39ff14" }
+clean   = { fg = "#eaeaea" }
+new     = { fg = "#47ea92" }
 changed = { fg = "#ff9f1c" }
 deleted = { fg = "#ff3b3b" }
-ignored = { fg = "#5d8a6a" }
+ignored = { fg = "#7e9c86" }
 ```

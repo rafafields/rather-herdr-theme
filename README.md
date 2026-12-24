@@ -1,6 +1,6 @@
 # rather herdr theme
 
-Mi herdr y las herramientas que uso dentro de él, con la misma paleta: verde neón `#39ff14` sobre púrpura casi negro.
+Mi herdr y las herramientas que uso dentro de él, con la misma paleta: los colores de la marca rather, verde `#47ea92` sobre púrpura casi negro.
 
 ![rather](preview.png)
 

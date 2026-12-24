@@ -33,22 +33,22 @@ local PATTERNS = {
 	{ "[AD][AD]", CODES.updated },
 }
 
--- Colores del nombre: el semáforo de la columna de spaces de herdr (mods/neon-side/spaces.js).
+-- Colores del nombre: el semáforo de la columna de spaces de herdr (mods/rather-side/spaces.js).
 -- Nuevo en verde, modificado en naranja, carpeta con algo borrado en rojo, sin cambios en blanco.
 -- Se pisan en el flavor con [git] clean / new / changed / deleted / ignored.
 local function theme()
 	local t = th.git or {}
-	local new = t.new or ui.Style():fg("#39ff14")
+	local new = t.new or ui.Style():fg("#47ea92")
 	local changed = t.changed or ui.Style():fg("#ff9f1c")
 	return {
-		[CODES.ignored] = t.ignored or ui.Style():fg("#5d8a6a"),
+		[CODES.ignored] = t.ignored or ui.Style():fg("#7e9c86"),
 		[CODES.untracked] = new,
 		[CODES.added] = new,
 		[CODES.unstaged] = changed,
 		[CODES.staged] = changed,
 		[CODES.updated] = changed,
 		[CODES.deleted] = t.deleted or ui.Style():fg("#ff3b3b"),
-		[CODES.clean] = t.clean or ui.Style():fg("#d4f5dc"),
+		[CODES.clean] = t.clean or ui.Style():fg("#eaeaea"),
 	}
 end
 

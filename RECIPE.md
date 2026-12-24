@@ -1,6 +1,6 @@
 # Rather
 
-Una ventana de herdr oscura y translúcida, en verde neón `#39ff14` sobre púrpura casi negro, con esquinas rectas. A la izquierda, una columna de spaces que enseña el estado de git de cada proyecto. Arriba, las tabs. Abajo, una barra de estado con lo que hace la sesión de Claude Code del panel activo: modelo, estado, contexto, límites de uso, caché y effort, y la firma `RATHER THEME` a la derecha.
+Una ventana de herdr oscura y translúcida, en verde `#47ea92` sobre púrpura casi negro, con esquinas rectas. A la izquierda, una columna de spaces que enseña el estado de git de cada proyecto. Arriba, las tabs. Abajo, una barra de estado con lo que hace la sesión de Claude Code del panel activo: modelo, estado, contexto, límites de uso, caché y effort, y la firma `RATHER THEME` a la derecha.
 
 ![Rather](preview.png)
 
@@ -8,13 +8,13 @@ Una ventana de herdr oscura y translúcida, en verde neón `#39ff14` sobre púrp
 
 **Ventana.** Sin barra de título (`titlebar: none`), con desenfoque del escritorio (`window_blur: true`). Fondo de la ventana `#08060e80`, márgenes de 6 px y 8 px entre bloques. Colores del layout: `background #0d0a14b3`, `canvas #00000000`, `chrome #0b081299` y `surface #120e1ca6`. Terminales con opacidad 0.85, en JetBrainsMono NFM de 15 px; la interfaz usa la misma fuente.
 
-**Tema `rather`** (`themes/rather.json`): fondo `#0d0a14`, texto `#d4f5dc`, cursor y acento `#39ff14`, selección `#1d5a31`. Interfaz: `surface #120e1c`, `canvas #08060e`, `chrome #0b0812`, `popover #161122`, `raised #1c1629`, `border #2a2140`, `muted #8fc29c`, `dim #5d8a6a`, `hover #39ff1414`, `selected #39ff1426`; texto sobre el acento `#03120a`. Estados de agente: `working #2affc0`, `blocked #ff5c7a`, `done #b8ff3a`, `idle #4f7d5d`. ANSI sin azules: el azul es verde azulado (`#17d9b0`) y el cian, menta (`#9dffe0`).
+**Tema `rather`** (`themes/rather.json`): fondo `#0d0a14`, texto `#eaeaea`, cursor y acento `#47ea92`, selección `#21563f`. Interfaz: `surface #120e1c`, `canvas #08060e`, `chrome #0b0812`, `popover #161122`, `raised #1c1629`, `border #2a2140`, `muted #a3bfab`, `dim #7e9c86`, `hover #47ea9214`, `selected #47ea9226`; texto sobre el acento `#03120a`. Estados de agente: `working #2fc4c9`, `blocked #ff3b3b`, `done #47ea92`, `idle #5f7867`. ANSI sin azules: el azul es turquesa (`#2fc4c9`) y el cian, menta (`#9dffe0`). El amarillo es el naranja de los avisos (`#ff9f1c`).
 
 De izquierda a derecha y de arriba abajo:
 
 1. **Columna de spaces** (`rather-side`), 240 px (entre 44 y 480), fondo `#120e1ca6` y borde de 1 px en `border`.
    - Cabecera «Spaces» de 11.5 px en `dim`, con un botón `+` para crear un space.
-   - Una fila de 30 px por space: un cuadrado de 9 px con el color del space, el nombre (en `foreground` si es el que se ve, en `muted` si no) y, a la derecha, en 11.5 px y `dim`, lo que tiene de raro su git. Primero el repo y la rama, separados por `·`; se omiten `main` y `master`, y también lo que ya diga el nombre. Después `↑N` y `↓N` (ahead y behind) y los cambios sin commitear: `+N` nuevos en `#39ff14`, `~N` modificados en `#ff9f1c` y `−N` borrados en `#ff3b3b`.
+   - Una fila de 30 px por space: un cuadrado de 9 px con el color del space, el nombre (en `foreground` si es el que se ve, en `muted` si no) y, a la derecha, en 11.5 px y `dim`, lo que tiene de raro su git. Primero el repo y la rama, separados por `·`; se omiten `main` y `master`, y también lo que ya diga el nombre. Después `↑N` y `↓N` (ahead y behind) y los cambios sin commitear: `+N` nuevos en `#47ea92`, `~N` modificados en `#ff9f1c` y `−N` borrados en `#ff3b3b`.
    - El space que se ve lleva fondo `selected` y un borde izquierdo de 2 px en el acento. Al pasar el ratón por los demás, fondo `hover`.
    - Por debajo de 160 px de ancho, la columna pasa a modo rail: celdas de 32 px con el cuadrado de color de 12 px; a la derecha, `●` en el color del estado si el space tiene un agente bloqueado o terminado, si no `·`; y arriba a la izquierda, un punto de 5 px con el color del cambio más grave.
    - Las worktrees cuelgan de su checkout, con un icono de rama. Si hay más de una máquina, los spaces se agrupan por máquina.
