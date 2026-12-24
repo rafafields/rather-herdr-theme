@@ -22,6 +22,41 @@ Cómo está hecho el layout de herdr, pieza a pieza: [`RECIPE.md`](RECIPE.md).
 
 Lo personal no está aquí: `settings.json` de herdr, `keys.json` y la config de yazi y micro (`yazi.toml`, `init.lua`, `theme.toml`, `settings.json`).
 
+## Colores
+
+Los de la marca rather, los mismos en herdr, yazi y micro.
+
+| Color | Uso |
+|---|---|
+| `#0d0a14` | Fondo |
+| `#eaeaea` | Texto |
+| `#a3bfab` | Texto secundario |
+| `#7e9c86` | Anotaciones, comentarios y archivos ignorados |
+| `#2a2140` | Bordes y barras vacías |
+| `#47ea92` | Acento: foco, cursor, lo activo y lo nuevo |
+| `#ff9f1c` | Avisos y archivos modificados |
+| `#ff3b3b` | Errores, bloqueos y borrados |
+| `#ffc266` | Cadenas de código, imágenes y archivos seleccionados |
+
+El ámbar `#ffc266` no es de la marca. Está para que el naranja signifique siempre aviso o cambio, y no aparezca en cada cadena de código.
+
+La paleta ANSI, para los programas que usan los colores del terminal:
+
+| | Normal | Claro |
+|---|---|---|
+| Negro | 0 `#0d0a14` | 8 `#3a3052` |
+| Rojo | 1 `#ff3b3b` | 9 `#ff7a7a` |
+| Verde | 2 `#47ea92` | 10 `#8af5bb` |
+| Amarillo | 3 `#ff9f1c` | 11 `#ffc266` |
+| Azul | 4 `#2fc4c9` | 12 `#47ea92` |
+| Magenta | 5 `#c38bff` | 13 `#d9b3ff` |
+| Cian | 6 `#9dffe0` | 14 `#c8fff0` |
+| Blanco | 7 `#a3bfab` | 15 `#ffffff` |
+
+- **El 8 es un púrpura oscuro**, no un gris: Claude Code lo usa de fondo en los mensajes, y con un tono más claro el texto no se lee.
+- **El 7 es el texto secundario**, no el blanco. El texto normal es el color por defecto del terminal.
+- **No hay azul**: el 4 es turquesa y el 12, el acento. git-graph pinta `main` con el 12.
+
 ## En mi máquina
 
 La config apunta al repo, así que lo que se edita aquí se ve en vivo:
