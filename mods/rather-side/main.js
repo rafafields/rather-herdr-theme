@@ -58,7 +58,7 @@ export default class SheetSide extends View {
   agentsTitle(t) {
     const list = agents();
     const needs = groupedBySpace() ? list.filter(a => a.status === "blocked").length : 0;
-    return h_flex().gap(6).items_center().child("Agents")
+    return h_flex().gap(6).items_center().child("AGENTS")
       .when(list.length > 0, el => el.child(div().text_color(t.dim).opacity(0.8).child(String(list.length))))
       .when(needs > 0, el => el.child(div().text_color(t.blocked).child(`${needs} ${needs === 1 ? "needs" : "need"} you`)));
   }
@@ -74,7 +74,7 @@ export default class SheetSide extends View {
     const openMachines = () => openOverlay({ mod: "rather-side", kind: "popup", width: 220, height: 320,
       props: { menu: "machines" } });
     const settings = this.button(t, "sheet-settings", "settings", "Settings", () => run("app.settings"))
-      .relative().when(Boolean(updates().app.ready), el => el.child(div().absolute().top(3).right(3).size(5).rounded_full().bg(t.accent)));
+      .relative().when(Boolean(updates().app.ready), el => el.child(div().absolute().top(3).right(3).size(5).bg(t.accent)));
     if (narrow) return h_flex().size_full().items_center().justify_center()
       .child(this.button(t, "sheet-machines", machine ? "server" : "monitor", label, openMachines).w(22))
       .child(settings.w(22));
@@ -114,7 +114,7 @@ export default class SheetSide extends View {
         if (e.pressed_button !== "left") this.cancelSpaceDrag(cx);
       })
       .when(searchRow, el => el.child(h_flex().flex_none().px(8).child(this.search(t, mac, width))))
-      .child(this.heading(t, narrow ? "" : "Spaces").mt(1).mx(narrow ? 0 : 8)
+      .child(this.heading(t, narrow ? "" : "SPACES").mt(1).mx(narrow ? 0 : 8)
         .when(narrow, el => el.justify_center().px(0))
         .child(this.button(t, "sheet-new-space", "plus", "New space", () => run("space.new"))))
       .child(v_flex().id("sheet-spaces").flex_1().min_h(0).px(narrow ? 0 : 8)

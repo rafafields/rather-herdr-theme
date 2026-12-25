@@ -54,9 +54,9 @@ const AT_ONCE = 6;
 
 // Uncommitted changes, by kind: new (untracked or added) in green, modified
 // (renamed, copied, type change, conflict) in orange, deleted in red.
-const CHANGE_NEW = "#47ea92";
-const CHANGE_MOD = "#ff9f1c";
-const CHANGE_DEL = "#ff3b3b";
+const changeNew = (t) => t.ansi2;
+const changeMod = (t) => t.ansi3;
+const changeDel = (t) => t.ansi1;
 
 // `git status --porcelain -z` into { added, modified, deleted }. Staged or not
 // doesn't matter: it is what is still to commit. A rename's old path follows
@@ -78,8 +78,8 @@ function changeCounts(out) {
 }
 
 // The most serious kind present, for the rail's dot.
-function changeColor(c) {
-  return !c ? null : c.deleted ? CHANGE_DEL : c.modified ? CHANGE_MOD : c.added ? CHANGE_NEW : null;
+function changeColor(t, c) {
+  return !c ? null : c.deleted ? changeDel(t) : c.modified ? changeMod(t) : c.added ? changeNew(t) : null;
 }
 
 // Both runs, finished: a place isn't done while one of its runs still holds a slot.
@@ -90,10 +90,13 @@ async function both(a, b) {
   return done.map((d) => d.value);
 }
 
+// Rather: no red, orange or green. Those are states (the git counts next to the
+// name), and a red mark on a space reads as an error.
 export const PALETTE = [
-  ["ansi6", "Cyan"], ["ansi3", "Yellow"], ["ansi4", "Blue"],
-  ["ansi5", "Magenta"], ["ansi2", "Green"], ["ansi1", "Red"],
+  ["ansi6", "Mint"], ["ansi4", "Turquoise"], ["ansi5", "Purple"],
+  ["muted", "Gray"], ["foreground", "White"],
 ];
+const STATE_COLORS = new Set(["ansi1", "ansi2", "ansi3"]);
 export const DEFAULT_COLOR = PALETTE[0][0];
 // A colored square with the space's first letter, or its leading emoji. Theme colors can be
 // too pale under a letter, so color names map to one strong color per hue, light and dark alike.
@@ -121,9 +124,7 @@ const colorFill = (t, color) => typeof color === "string" && /^#[0-9a-f]{6}$/i.t
 const EMOJI = /^(?:[#*0-9]\uFE0F?\u20E3|\p{Regional_Indicator}{2}|(?:\p{Emoji_Presentation}|(?=[\u{1F000}-\u{1FFFF}])\p{Extended_Pictographic}|\p{Extended_Pictographic}(?=\uFE0F)|\p{Emoji_Modifier_Base}(?=\p{Emoji_Modifier}))\uFE0F?[\p{Emoji_Modifier}\u{E0020}-\u{E007F}]*(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*)(?![\p{Grapheme_Extend}\p{Emoji_Modifier}\u200D])/u;
 
 // A space speaks up only when something in it needs you.
-function glyph(status) {
-  return status === "blocked" || status === "done" ? "●" : "·";
-}
+const speaksUp = (status) => status === "blocked" || status === "done";
 
 function tone(t, status) {
   return t[status] ?? t.unknown;
@@ -478,7 +479,7 @@ export class SpaceList {
       const icon = svg(`mods/workspace-chrome/${m ? "server" : "monitor"}.svg`).size(13).flex_none();
       const badge = div().absolute().right(-3).bottom(-2).size(6).border_1().border_color(t.chrome).bg(connected ? t.ansi2 : t.dim);
       const head = h_flex().id(`machine-${m ?? "local"}`).h(26).flex_none().px(collapsed ? 0 : 8).gap(7).items_center().text_size(11).text_color(t.dim)
-        .when(collapsed, el => el.mt(4).w(RAIL_CELL).justify_center().tooltip(login ? `${m} needs a login: run ${login}. Click for Copy.` : m ? `${m} · ${connected ? "connected" : (machine?.state ?? "asleep").replace(/_/g, " ")}` : "This computer"))
+        .when(collapsed, el => el.mt(4).w(RAIL_CELL).justify_center().tooltip(login ? `${m} needs a login: run ${login}. Click for Copy.` : m ? `${m}: ${connected ? "connected" : (machine?.state ?? "asleep").replace(/_/g, " ")}` : "This computer"))
         .cursor_pointer().hover(s => s.bg(t.hover))
         .on_click((_e, cx) => {
           if (collapsed && login) { run("app.settings", { section: "machines" }); return; }
@@ -494,7 +495,7 @@ export class SpaceList {
         .when(!collapsed, el => el.child(div().flex_1().truncate().child(m ?? "This computer"))
           .when(!connected && !rebuilt && !login, el => el.child(div().flex_none().child((machine?.state ?? "asleep").replace(/_/g, " "))))
           .when(rebuilt, el => el.child(h_flex().flex_none().gap(3).items_center()
-            .child(div().max_w(140).truncate().child(repair?.error || "rebuilt ·"))
+            .child(div().max_w(140).truncate().child(repair?.error || "rebuilt"))
             .child(div().id(`machine-connect-${m}`).text_color(repair?.error ? t.blocked : t.muted)
               .hover(s => s.text_color(t.foreground))
               .tooltip(repair?.error || "This machine was rebuilt or replaced. Click to connect to the new one.")
@@ -529,7 +530,7 @@ export class SpaceList {
     });
   }
 
-  // Only what's unusual, after the name: "herdr \u00b7 spike \u21912 \u21931". The repo or
+  // Only what's unusual, after the name: "herdr / spike \u21912 \u21931". The repo or
   // branch goes when the name already says it (a worktree is named after its branch),
   // and master/main go: nearly every space is on one. When the row is full, it
   // and the name both start from their text's width and give way in proportion.
@@ -544,7 +545,7 @@ export class SpaceList {
     };
     const branch = same(raw) || raw === "master" || raw === "main" ? "" : raw;
     const repo = tree || same(g.name) ? "" : g.name;
-    const where = [repo, branch].filter(Boolean).join(" \u00b7 ");
+    const where = [repo, branch].filter(Boolean).join(" / ");
     return h_flex()
       .flex_auto()
       .min_w(where ? SIDE_MIN : 0)
@@ -556,9 +557,9 @@ export class SpaceList {
       .when(Boolean(where), (el) => el.child(div().min_w(0).max_w(110).truncate().tooltip(where).child(where)))
       .when(g.ahead > 0, (el) => el.child(div().flex_none().child(`\u2191${g.ahead}`)))
       .when(g.behind > 0, (el) => el.child(div().flex_none().child(`\u2193${g.behind}`)))
-      .when(g.changes?.added > 0, (el) => el.child(div().flex_none().text_color(CHANGE_NEW).child(`+${g.changes.added}`)))
-      .when(g.changes?.modified > 0, (el) => el.child(div().flex_none().text_color(CHANGE_MOD).child(`~${g.changes.modified}`)))
-      .when(g.changes?.deleted > 0, (el) => el.child(div().flex_none().text_color(CHANGE_DEL).child(`\u2212${g.changes.deleted}`)));
+      .when(g.changes?.added > 0, (el) => el.child(div().flex_none().text_color(changeNew(t)).child(`+${g.changes.added}`)))
+      .when(g.changes?.modified > 0, (el) => el.child(div().flex_none().text_color(changeMod(t)).child(`~${g.changes.modified}`)))
+      .when(g.changes?.deleted > 0, (el) => el.child(div().flex_none().text_color(changeDel(t)).child(`\u2212${g.changes.deleted}`)));
   }
 
   row({ w, i, g, tree }, t, fill, fromIndex, sp) {
@@ -623,7 +624,7 @@ export class SpaceList {
 
   compact({ w, g }, t, fill) {
     const emoji = EMOJI.exec(w.name)?.[0];
-    const dirty = changeColor(g?.changes);
+    const dirty = changeColor(t, g?.changes);
     return railCell(h_flex()
       .id(`space-${w.id}`)
       .relative()
@@ -641,15 +642,20 @@ export class SpaceList {
       .child(lettersOn() ? letterMark(w.name, fill, 18, 10.5)
         : emoji ? div().text_size(14).child(emoji)
         : div().size(12).bg(fill).opacity(w.active ? 1 : 0.75))
-      .child(div().absolute().right(2).text_size(10).text_color(tone(t, w.status)).child(glyph(w.status)))
+      .when(speaksUp(w.status), (el) => el.child(div().absolute().right(2).size(5).bg(tone(t, w.status))))
       // Rather: uncommitted changes, a dot in the colour of the most serious kind.
-      .when(Boolean(dirty), (el) => el.child(div().absolute().top(2).left(2).size(5).rounded_full().bg(dirty))));
+      .when(Boolean(dirty), (el) => el.child(div().absolute().top(2).left(2).size(5).bg(dirty))));
   }
 
   rows(t, collapsed, sp) {
     const ms = machines();
     const colors = { ...(shared("space.colors") ?? {}) };
     let changed = false;
+    // Marks given before the traffic light left the palette get a new one below.
+    for (const [id, color] of Object.entries(colors)) if (STATE_COLORS.has(color)) {
+      delete colors[id];
+      changed = true;
+    }
     // Absent spaces can be on a machine whose layout has not loaded yet.
     if (sp.length && this.machinesLoaded && ms.length && ms.every(m => m.layout === "ready")
       && this.machines.every(m => m.state === "connected" && ms.some(slot => slot.name === m.name))) {

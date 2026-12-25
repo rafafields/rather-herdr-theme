@@ -25,7 +25,7 @@
     "dim": "#7e9c86",
     "solid": "#47ea92",
     "solid_foreground": "#03120a",
-    "working": "#2fc4c9",
+    "working": "#eaeaea",
     "blocked": "#ff3b3b",
     "done": "#47ea92",
     "idle": "#5f7867"

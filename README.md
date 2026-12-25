@@ -15,7 +15,7 @@ Cómo está hecho el layout de herdr, pieza a pieza: [`RECIPE.md`](RECIPE.md).
 | `mods/rather-bar/` | Barra superior: tabs y botones de ventana | `~/.config/herdr-app/mods/` |
 | `mods/rather-side/` | Columna de spaces: ramas, ahead/behind y semáforo de cambios sin commitear | `~/.config/herdr-app/mods/` |
 | `mods/rather-pane/` | Cabecera de cada panel | `~/.config/herdr-app/mods/` |
-| `mods/rather-status/` | Barra de estado: modelo, contexto, límites de 5 h y semana, caché, effort. Incluye la statusline de Claude Code (`claude-statusline.mjs`, requiere Node) y la fuente Dela Gothic One (OFL) | `~/.config/herdr-app/mods/` |
+| `mods/rather-status/` | Barra de estado: modelo, contexto, límites de 5 h y semana, caché, effort. Incluye la statusline de Claude Code (`claude-statusline.mjs`, requiere Node) | `~/.config/herdr-app/mods/` |
 | `rather.yazi/` | Flavor de yazi | `ya pkg add rafafields/rather-herdr-theme:rather` |
 | `rather-git.yazi/` | Plugin de yazi: semáforo de git en los nombres | `ya pkg add rafafields/rather-herdr-theme:rather-git` |
 | `micro/rather.micro` | Colorscheme de micro | `~/.config/micro/colorschemes/` |
@@ -39,6 +39,8 @@ Los de la marca rather, los mismos en herdr, yazi y micro.
 | `#ffc266` | Cadenas de código, imágenes y archivos seleccionados |
 
 El ámbar `#ffc266` no es de la marca. Está para que el naranja signifique siempre aviso o cambio, y no aparezca en cada cadena de código.
+
+El naranja y el rojo solo dicen estados. Por eso no están entre los colores que se pueden dar a un space, y tampoco el verde, que ahí significa archivo nuevo: quedan menta, turquesa, púrpura, gris y blanco.
 
 La paleta ANSI, para los programas que usan los colores del terminal:
 
@@ -82,4 +84,4 @@ Lo propio de este repo va con licencia MIT (`LICENSE`). Las excepciones son esta
 
 - `mods/rather-bar`, `mods/rather-pane` y `mods/rather-side` parten de los mods `terminals-bar`, `terminals-pane` y `sheet-side` que trae [herdr](https://herdr.dev) (Apache 2.0, en `LICENSES/herdr-Apache-2.0.txt`). Están modificados: colores del tema, esquinas rectas, la cabecera sin carpeta, y en la columna de spaces las ramas, el ahead/behind y el semáforo de cambios.
 - `rather-git.yazi` parte de [git.yazi](https://github.com/yazi-rs/plugins/tree/main/git.yazi) (MIT, licencia en su carpeta).
-- `mods/rather-status/fonts/DelaGothicOne-Regular.ttf`: SIL Open Font License, en `fonts/OFL.txt`.
+- `mods/rather-status/asterism.svg`: el isotipo de rather, compuesto con el asterisco de [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1, en `LICENSES/Inter-OFL.txt`).

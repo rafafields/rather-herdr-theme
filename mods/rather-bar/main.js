@@ -53,7 +53,7 @@ function tile(t, p) {
       el.child(g.tint ? svg(g.icon).size(15).text_color(g.color ?? C.text) : image(g.icon).w(15).h(15)),
     )
     .when(Boolean(dot), (el) =>
-      el.child(div().absolute().top(-4).right(-4).w(11).h(11).rounded_full().border_2().border_color(C.tray).bg(dot)),
+      el.child(div().absolute().top(-4).right(-4).w(11).h(11).border_2().border_color(C.tray).bg(dot)),
     );
 }
 

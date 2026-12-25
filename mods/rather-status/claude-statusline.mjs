@@ -39,7 +39,7 @@ if (id && /^[\w-]+$/.test(id)) {
 } else {
   const pct = j.context_window?.used_percentage;
   const parts = [j.model?.display_name, pct != null ? `ctx ${Math.round(pct)}%` : null].filter(Boolean);
-  process.stdout.write(parts.join(' · '));
+  process.stdout.write(parts.join(' / '));
 }
 
 // Temp files left by a run that died between writing and renaming: drop the ones

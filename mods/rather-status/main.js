@@ -1,6 +1,6 @@
 // Rather layout's status bar, at the bottom of the window: the live status of the
 // Claude Code session in the focused pane (or the first agent of the shown tab):
-// OPUS 5.5 │ ▰ WORKING 3 MIN │ CTX ▰▰▱▱▱ 20% │ 5H ▰▱▱▱▱ 25% ↻ 2H 10M │ WEEK ▰▰▱▱▱ 33% ↻ 2D 04H │ CACHE ▰▰▰▱▱ 42 MIN │ EFF ▰▰▱▱▱      RATHER THEME
+// OPUS 5.5 │ [WORKING] 3 MIN │ CTX ▰▰▱▱▱ 20% │ 5H ▰▱▱▱▱ 25% [~] 2H 10M │ WEEK ▰▰▱▱▱ 33% [~] 2D 04H │ CACHE ▰▰▰▱▱ 42 MIN │ EFF ▰▰▱▱▱      ⁂ RATHER THEME
 // Data: the snapshot claude-statusline.mjs (this folder) writes to
 // ~/.cache/claude-status/<terminal>.json on every statusline refresh, plus the
 // agent state herdr keeps for the pane.
@@ -16,9 +16,9 @@ import { panes, agents, spaces, home, appHome, theme, props, exec, readTextFile,
 // Usage levels: the number turns orange above the first threshold and red above
 // the second. The layout option usage_warnings picks the pair, or turns them off.
 const LEVELS = { "40_65": [40, 65], "50_80": [50, 80], "60_90": [60, 90], off: null };
-const ORANGE = "#ff9f1c";
-const RED = "#ff3b3b";
-const WHITE = "#ffffff"; // the idle slot, and the off beat of a working agent
+// The traffic light comes from the theme's palette: only for states, never decoration.
+const orange = (t) => t.ansi3;
+const red = (t) => t.ansi1;
 
 // What each density shows, on top of the model and the context.
 const DENSITY = {
@@ -37,11 +37,9 @@ const TTL_MS = { "5m": 5 * 60000, "1h": 60 * 60000 };
 // Claude Code's effort levels, lowest first: the effort bar fills one slot per level.
 const EFFORTS = ["low", "medium", "high", "xhigh", "max"];
 
-// The signature's font is part of the look, not a choice: it ships in fonts/.
-const SIGNATURE_FONT = "Dela Gothic One";
-
+// Between brackets, with no icon: the parallelogram is only for progress bars.
 const STATES = { working: "WORKING", blocked: "WAITING", done: "DONE", idle: "IDLE" };
-const PULSE_MS = 1200; // a working slot goes white to green and back
+const PULSE_MS = 1200; // [WORKING] fades and comes back
 
 // Game of Life next to the signature, in Braille: 16 characters are a strip of
 // 32×4 dots. Spaceships and soup are born on the right and travel left.
@@ -77,21 +75,18 @@ function elapsed(ms) {
   return `${Math.floor(m / 60)} H ${String(m % 60).padStart(2, "0")}`;
 }
 
-// One parallelogram (the shape of ▰/▱), drawn as SVG so it sits at cap height,
+// One parallelogram (the shape of ▰), drawn as SVG so it sits at cap height,
 // centred with the text.
-function slot(on, color) {
-  return svg(`mods/rather-status/slot-${on ? "full" : "empty"}.svg`).w(11).h(8).text_color(color);
+function slot(color) {
+  return svg("mods/rather-status/slot-full.svg").w(11).h(8).text_color(color);
 }
 
-// A working slot: a white one under a green one whose opacity swings 0..1.
-// Native animation: it runs without repainting the mod.
-function pulsingSlot(t) {
-  return div()
-    .relative()
-    .w(11)
-    .h(8)
-    .child(div().absolute().top(0).left(0).child(slot(true, WHITE)))
-    .child(div().absolute().top(0).left(0).loop("opacity", { from: 0, to: 1, period: PULSE_MS }).child(slot(true, t.accent)));
+// The agent's state. Green is for what is finished; working is plain text that
+// pulses (a native animation: it runs without repainting the mod).
+function stateTag(t, s) {
+  const color = s === "blocked" ? red(t) : s === "done" ? t.accent : s === "working" ? t.foreground : t.muted;
+  const el = div().text_color(color).child(`[${STATES[s] ?? s.toUpperCase()}]`);
+  return s === "working" ? el.loop("opacity", { from: 0.7, to: 1, period: PULSE_MS }) : el;
 }
 
 // One cycle of the Game of Life, one string per generation, computed once, in batches.
@@ -169,7 +164,8 @@ function lifeBuilder(seed) {
   return { run };
 }
 
-// The Life strip: while the agent works, the cycle runs in the accent, starting
+// The Life strip: while the agent works, the cycle runs in muted (green would read
+// as part of the signature's isotype), starting
 // empty when the work started (.frames runs on a shared clock, so the list is
 // rotated to put the empty generation at `since`). Waiting for you: the colony
 // frozen in red. Otherwise: empty. The strip is the part of the bar that gives
@@ -182,9 +178,9 @@ function lifeStrip(t, status, since) {
     const n = LIFE.length;
     const at = since ? Math.floor(since / LIFE_MS) % n : 0;
     const list = LIFE.map((_, j) => LIFE[(j - at + n) % n]);
-    return box.child(el.text_color(t.accent).frames(list, LIFE_MS).child(list[Math.floor(Date.now() / LIFE_MS) % n]));
+    return box.child(el.text_color(t.muted).frames(list, LIFE_MS).child(list[Math.floor(Date.now() / LIFE_MS) % n]));
   }
-  if (status === "blocked") return box.child(el.text_color(RED).child(LIFE_REST));
+  if (status === "blocked") return box.child(el.text_color(red(t)).child(LIFE_REST));
   return box.child(el.child(LIFE[0]));
 }
 
@@ -192,7 +188,7 @@ function lifeStrip(t, status, since) {
 // orange or red), the rest filled too but in the theme's low-contrast purple (border).
 function bar(t, full, cells, color = t.accent) {
   const row = h_flex().gap(1).items_center();
-  for (let i = 0; i < cells; i++) row.child(slot(true, i < full ? color : t.border));
+  for (let i = 0; i < cells; i++) row.child(slot(i < full ? color : t.border));
   return row;
 }
 
@@ -213,20 +209,28 @@ function openLayoutFile() {
   run.catch(() => {});
 }
 
-// The decorative text: the layout's words, always in Dela Gothic One. Click to edit them.
+// The product signature of the rather brand: isotype, RATHER in bold and the product
+// in regular. Only the isotype is green. It is drawn (Inter's asterisk, OFL) because
+// JetBrains Mono has no ⁂. Any other text goes plain, without the isotype. Click to edit it.
 function signature(t) {
   const p = props() ?? {};
   const text = typeof p.signature === "string" ? p.signature : "RATHER THEME";
   if (!text) return null;
-  return div()
+  const product = /^RATHER\s+(.+)$/i.exec(text)?.[1];
+  const el = h_flex()
     .id("rather-signature")
-    .font_family(SIGNATURE_FONT)
+    .gap(7)
+    .items_center()
     .text_size(12)
-    .text_color(t.accent)
+    .text_color(t.foreground)
     .cursor_pointer()
-    .hover((s) => s.text_color(WHITE))
-    .on_click(() => openLayoutFile())
-    .child(text);
+    .hover((s) => s.text_color(t.accent))
+    .on_click(() => openLayoutFile());
+  if (!product) return el.child(text);
+  return el
+    .child(svg("mods/rather-status/asterism.svg").w(12).h(11.5).flex_none().text_color(t.accent))
+    .child(div().font_bold().child("RATHER"))
+    .child(product.toUpperCase());
 }
 
 // The pane whose agent the bar speaks for: the focused one if it runs an agent,
@@ -310,18 +314,16 @@ export default class RatherStatus extends View {
     const j = p ? this.snap[p.terminal] : null;
     const show = DENSITY[opts.indicators] ?? DENSITY.normal;
     const lv = opts.usage_warnings in LEVELS ? LEVELS[opts.usage_warnings] : LEVELS["40_65"];
-    const level = (pct) => (!lv ? t.accent : pct > lv[1] ? RED : pct > lv[0] ? ORANGE : t.accent);
+    const level = (pct) => (!lv ? t.accent : pct > lv[1] ? red(t) : pct > lv[0] ? orange(t) : t.accent);
+    // Green stays in the slots: a figure is plain text until it is a warning.
+    const figure = (color) => (color === t.accent ? t.foreground : color);
     const now = Date.now();
 
     const parts = [];
     if (j?.model?.display_name) parts.push(div().text_color(t.muted).child(j.model.display_name.toUpperCase()));
     if (p && show.state && p.status) {
-      // Idle: an empty slot. Working: filled, blinking white and green. Blocked: red. Done: green.
-      const s = p.status;
-      const icon = s === "idle" ? slot(false, WHITE) : s === "working" ? pulsingSlot(t) : slot(true, s === "blocked" ? RED : t.accent);
-      const word = s === "blocked" ? RED : s === "idle" ? t.muted : t.accent;
       const since = agents().find((a) => a.pane === p.pane)?.since;
-      const st = h_flex().gap(6).items_center().child(icon).child(div().text_color(word).child(STATES[s] ?? s.toUpperCase()));
+      const st = h_flex().gap(6).items_center().child(stateTag(t, p.status));
       if (since) st.child(div().text_color(t.dim).child(elapsed(now - since)));
       parts.push(st);
     }
@@ -336,7 +338,7 @@ export default class RatherStatus extends View {
           .items_center()
           .child(div().text_color(t.dim).child("CTX"))
           .child(bar(t, full, cells, level(pct)))
-          .child(div().text_color(level(pct)).child(`${pct}%`)),
+          .child(div().text_color(figure(level(pct))).child(`${pct}%`)),
       );
     }
     // The usage limits: the 5-hour window, then the week. Each with its bar, its
@@ -349,8 +351,8 @@ export default class RatherStatus extends View {
         .items_center()
         .child(div().text_color(t.dim).child(label))
         .child(bar(t, Math.max(0, Math.min(5, Math.round((pct / 100) * 5))), 5, level(pct)))
-        .child(div().text_color(level(pct)).child(`${pct}%`));
-      if (l.resets_at) w.child(div().text_color(t.dim).child(`↻ ${until(l.resets_at * 1000 - now)}`));
+        .child(div().text_color(figure(level(pct))).child(`${pct}%`));
+      if (l.resets_at) w.child(div().text_color(t.dim).child(`[~] ${until(l.resets_at * 1000 - now)}`));
       parts.push(w);
     };
     if (show.limits) {
@@ -364,10 +366,10 @@ export default class RatherStatus extends View {
       const w = h_flex().gap(6).items_center().child(div().text_color(t.dim).child("CACHE"));
       if (cache.warm && left > 0) {
         const frac = Math.min(1, left / ttl);
-        const color = frac < CACHE_RED ? RED : frac < CACHE_ORANGE ? ORANGE : t.accent;
-        w.child(bar(t, Math.max(1, Math.round(frac * 5)), 5, color)).child(div().text_color(color).child(elapsed(left) === "NOW" ? "<1 MIN" : elapsed(left)));
+        const color = frac < CACHE_RED ? red(t) : frac < CACHE_ORANGE ? orange(t) : t.accent;
+        w.child(bar(t, Math.max(1, Math.round(frac * 5)), 5, color)).child(div().text_color(figure(color)).child(elapsed(left) === "NOW" ? "<1 MIN" : elapsed(left)));
       } else {
-        w.child(bar(t, 0, 5)).child(div().text_color(RED).child("COLD"));
+        w.child(bar(t, 0, 5)).child(div().text_color(red(t)).child("COLD"));
       }
       parts.push(w);
     }
@@ -387,7 +389,7 @@ export default class RatherStatus extends View {
     const since = p ? agents().find((a) => a.pane === p.pane)?.since : null;
     row.child(opts.life !== false ? lifeStrip(t, p?.status, since) : div().flex_1());
     const sig = signature(t);
-    if (sig) row.child(sig.flex_none());
+    if (sig) row.child(sep()).child(sig.flex_none());
     return row;
   }
 }
